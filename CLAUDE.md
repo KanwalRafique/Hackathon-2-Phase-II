@@ -208,3 +208,38 @@ Wait for consent; never auto-create ADRs. Group related decisions (stacks, authe
 
 ## Code Standards
 See `.specify/memory/constitution.md` for code quality, testing, performance, security, and architecture principles.
+
+## Project Configuration & Phase II Requirements
+
+### Specialized Agents Usage
+- **Authentication**: Use `auth-specialist` for authentication tasks.
+- **Frontend**: Use `nextjs-frontend-developer` for frontend development (Next.js).
+- **Database**: Use `neon-postgres-agent` for database design and operations.
+- **Backend**: Use `fastapi-backend-developer` for backend development.
+
+### Phase II: Todo Full-Stack Web Application (Basic Level)
+
+**Objective**: Transform the console app into a modern multi-user web application with persistent storage using the Agentic Dev Stack workflow (Spec → Plan → Tasks → Implement).
+
+**Technology Stack**:
+- **Frontend**: Next.js 16+ (App Router)
+- **Backend**: Python FastAPI
+- **ORM**: SQLModel
+- **Database**: Neon Serverless PostgreSQL
+- **Authentication**: Better Auth
+
+### Functional Requirements
+1. **Web Application**: Implement all 5 Basic Level features as a web application.
+2. **API**: Create RESTful API endpoints.
+3. **UI**: Build responsive frontend interface.
+4. **Storage**: Store data in Neon Serverless PostgreSQL database.
+5. **Auth**: Implement user signup/signin using Better Auth.
+
+### Authentication Implementation Details
+- **Mechanism**: JWT (JSON Web Token)
+- **Flow**:
+  1. User logs in on Frontend → Better Auth creates session & issues JWT.
+  2. Frontend makes API call → Includes JWT in `Authorization: Bearer <token>` header.
+  3. Backend receives request → Extracts token, verifies signature using shared secret.
+  4. Backend identifies user → Decodes token to get user ID, matches with URL/session.
+  5. Backend filters data → Returns only tasks belonging to that user.
